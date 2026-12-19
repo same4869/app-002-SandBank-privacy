@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 天存钱挑战怎么开始？一周存钱计划试算与打卡步骤｜聚沙攒钱</title><meta name="description" content="从 1 元开始，试算每天多存 1 元或每天存相同金额，查看七天合计。了解聚沙攒钱的目标关联、打卡规则和进度查看方法。"><link rel="canonical" href="https://xsame.cn/app-002-SandBank-privacy/seven-days.html">
+<style>*{box-sizing:border-box}body{margin:0;color:#173733;background:#f8f7ef;font:17px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow-wrap:anywhere}main{width:min(100% - 40px,700px);margin:auto;padding-bottom:46px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav,footer{font-size:15px;padding:16px 0}nav{border-bottom:1px solid #c8d6ce}nav a,footer a{padding:7px 0}a{color:#086352;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #b64b13;outline-offset:4px}.brand{font-weight:750;text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:10px}.brand:before{content:'';background:#efa644;width:23px;height:23px;border-radius:50%;box-shadow:inset 0 0 0 4px #ffcd72,inset 0 0 0 6px #af6216}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,6vw,44px);line-height:1.22;letter-spacing:-.035em;text-wrap:balance}h2{font-size:22px;line-height:1.42}p{margin-top:9px}header{padding:28px 0 22px}section{padding:21px 0;border-top:1px solid #c8d6ce}footer{justify-content:flex-start;gap:8px 22px;border-top:1px solid #c8d6ce}aside{border-left:4px solid #d58c33;background:#ffefd2;padding:14px 17px;margin-top:14px}small{display:block;font-size:14px;color:#425c54}ol{padding-left:1.3em;margin:16px 0 0}li{padding-left:4px;margin:11px 0}li::marker{color:#08745a;font-weight:bold}.cta{display:inline-block;text-align:center;background:#0b5949;color:white;text-decoration:none;font-weight:650;border-radius:13px;padding:12px 20px;margin-top:10px}.plan{background:#103f38;color:white;padding:clamp(16px,4vw,28px);border-radius:22px;margin-bottom:21px;font-variant-numeric:tabular-nums}.plan small{color:#c9e3db}.plan b{font-size:36px;line-height:1.25;color:#ffcf79}.plan button{background:#27594f;color:white;font:inherit;border:1px solid #83ab9f;border-radius:100px;min-height:44px;min-width:44px;cursor:pointer;font-weight:600}.plan button:focus-visible{outline-color:#ffd48b}.plan button[aria-pressed=true]{background:#ffe0a4;color:#213e36;border-color:transparent}.plan button:disabled{opacity:.45;cursor:default}.plan .toggle{display:flex;gap:8px;margin:15px 0 9px}.toggle button{flex:1;font-size:15px}.bars{margin:19px 0 12px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{display:flex;align-items:center;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.45}.day i{display:block;width:min(80%,37px);background:#8ed1b8;margin:6px 0;border-radius:5px 5px 2px 2px}.day:last-child i{background:#ffcf79}.day span{color:#d3e6df;font-size:12px}.amount{display:flex;align-items:center;gap:12px}.amount strong{min-width:3em;text-align:center}.plan [hidden]{display:none}@media(max-width:500px){body{font-size:16px}.cta{width:100%}.plan .row{align-items:flex-start}.plan .amount{align-items:center}.plan b{font-size:31px}.bars{gap:2px}.day{font-size:13px}.day span{font-size:11px}}</style></head><body><main>
+<nav><a class="brand" href="index.html">聚沙攒钱</a><a href="support.html">使用帮助</a></nav>
+<header><h1>7 天存钱挑战怎么开始？</h1><p>第一天存 1 元，以后每天多存 1 元，一周就能攒下 28 元。也可以每天存一样多。选个轻松的金额，看看哪种节奏适合你。</p></header>
+<div class="plan" role="group" aria-label="一周存钱计划试算">
+<div class="row"><div><small>7 天合计</small><b id="sum" aria-live="polite">28 元</b></div><div id="change" hidden><small>第一天存多少</small><div class="amount"><button id="minus" aria-label="减少一元" disabled>−</button><strong id="unit">1 元</strong><button id="plus" aria-label="增加一元">+</button></div></div></div>
+<div class="bars"><div class="day"><strong>1</strong><i style="height:13px"></i><span>第1天</span></div><div class="day"><strong>2</strong><i style="height:26px"></i><span>第2天</span></div><div class="day"><strong>3</strong><i style="height:39px"></i><span>第3天</span></div><div class="day"><strong>4</strong><i style="height:52px"></i><span>第4天</span></div><div class="day"><strong>5</strong><i style="height:65px"></i><span>第5天</span></div><div class="day"><strong>6</strong><i style="height:78px"></i><span>第6天</span></div><div class="day"><strong>7</strong><i style="height:91px"></i><span>第7天</span></div></div>
+<div class="toggle" hidden id="toggle"><button aria-pressed="true" id="up">每天多 1 元</button><button aria-pressed="false" id="flat">每天一样多</button></div>
+<small>图中金额单位为元。这里只做试算，不保存记录，也不会转账。</small></div>
+<section><h2>在聚沙攒钱里打卡</h2><a class="cta" href="https://apps.apple.com/cn/app/id6758853486">在 App Store 查看聚沙攒钱</a><ol>
+<li><strong>选一个进行中的目标。</strong>比如「周末书店」。还没有目标，就先在首页创建一个。</li>
+<li><strong>打开「我的 → 存钱挑战 → 7天入门」。</strong>在「选择关联目标」中点选刚才的目标，挑战从当天算起。</li>
+<li><strong>每天给同一目标记一笔。</strong>自由模式点「存一笔」，有计划的目标可点「自定义」，填入当天实际攒下的金额。金额不用和示例一样。</li>
+</ol></section>
+<section><h2>今天记了两笔，能算两天吗？</h2><p>同一天记多笔也只算一天。存到其他目标的记录不会计入这次挑战。回到「我的 → 存钱挑战」，点开进行中的挑战，就能看打卡进度。</p></section>
+<section><h2>为什么选不到目标？</h2><p>列表只显示进行中的目标。已经参加其他挑战时，先继续当前挑战，同时只能进行一个。放弃后无法恢复。</p></section>
+<section><h2>挑战结束会自动扣款吗？</h2><p>不会。存钱挑战用来记录习惯，和 7 天 Pro 体验是两回事。开始挑战不会开通订阅。</p><p><a href="support.html">了解免费额度、恢复购买和账本备份</a></p></section>
+<script>
+const el=id=>document.getElementById(id)
+let first=1,extra=1
+function draw(){
+ const amounts=Array.from({length:7},(_,i)=>first+i*extra)
+ el('unit').textContent=first+' 元'
+ el('sum').textContent=amounts.reduce((a,b)=>a+b,0)+' 元'
+ el('minus').disabled=first===1
+ el('plus').disabled=first===100
+ el('flat').setAttribute('aria-pressed',String(!extra))
+ el('up').setAttribute('aria-pressed',String(!!extra))
+ document.querySelectorAll('.day').forEach((day,i)=>{
+ day.querySelector('strong').textContent=amounts[i]
+ day.querySelector('i').style.height=91*amounts[i]/amounts[6]+'px'
+ })
+}
+el('minus').onclick=()=>{first=Math.max(1,first-1);draw()}
+el('plus').onclick=()=>{first=Math.min(100,first+1);draw()}
+el('flat').onclick=()=>{extra=0;draw()}
+el('up').onclick=()=>{extra=1;draw()}
+el('change').hidden=el('toggle').hidden=false
+</script>
+<footer><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="mailto:same4869@163.com?subject=SandBank%20Support">联系开发者</a></footer>
+</main></body></html>

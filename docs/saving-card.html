@@ -16,8 +16,9 @@ footer{text-align:center;margin:20px 16px 36px;color:#53675c;font-size:14px}foot
 <p>拿第一排试算，随便选一格。不会扣款，也不会改动图片。</p>
 <div id="money" role="group" aria-label="选择第一排的一格"></div>
 <output id="left" aria-live="polite"></output>
-<div class="line"><b>纸上划格，手机上记总数</b></div>
+<div class="line"><b>想在手机上看还差多少钱？</b></div>
 <p id="guide"></p>
+<p id="rule"></p>
 <a href="https://apps.apple.com/cn/app/id6758853486?pt=128508980&amp;ct=sb_card_cn_261227&amp;mt=8" rel="noreferrer">在 App Store 查看聚沙攒钱 ↗</a>
 <small>打卡表可以独立用。格子和请假卡留在图上，App 不会自动导入。内置的「52 周挑战」是另一种存法。</small>
 </div><p style="margin:20px 0 0"><a style="display:inline;color:#24503f;background:transparent;padding:0;text-decoration:underline;font-size:16px" href="seven-days.html">一年太长？先试算 7 天能存多少钱</a></p></footer>
@@ -36,7 +37,8 @@ function preview(n,a){
   Array.from(m.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
   const v=values[i];
   get('left').textContent='如果先存 '+fmt(v)+' 元，还差 '+fmt(n-v)+' 元';
-  get('guide').textContent='在聚沙建一个「愿望模式」目标，填 '+fmt(n)+' 元。选「每周」，计划金额可先填 '+fmt(Math.ceil(n/50))+' 元作为参考。实际存了 '+fmt(v)+' 元，就只记 '+fmt(v)+' 元。请假那周不用记。';
+  get('guide').textContent='在聚沙建一个「愿望模式」目标，填 '+fmt(n)+' 元。选「每周」，计划金额填 '+fmt(Math.ceil(n/50))+' 元。点「去存一笔」，按实际存下的金额记，这次是 '+fmt(v)+' 元。';
+  get('rule').textContent='App 按每周 '+fmt(Math.ceil(n/50))+' 元算进度。选了小额格或请假时，可能会显示「逾期」。按这张表攒，看已存总额就好，不用补存。';
  }
  values.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(v);b.setAttribute('aria-label',v+' 元');b.onclick=()=>select(i);m.append(b)});
  select(0)

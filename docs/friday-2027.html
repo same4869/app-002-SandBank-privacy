@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 周五存钱日历｜53 个星期五，任选 3 次休息，免费打印 · 聚沙攒钱</title>
+<meta name="description" content="2027 年有 53 个星期五。选 3 天休息，余下 50 次每次存 200 元，全年攒 1 万元。可自定每次金额、勾选日期，免费打印全年存钱打卡日历。">
+<link rel="canonical" href="https://xsame.cn/app-002-SandBank-privacy/friday-2027.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173f34;--mint:#e0ecdf;--cream:#fcfaf1;--line:#c5cdbc;--scarlet:#ae3624}
+body{margin:0;background:#f2efdf;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+p,h1,h2{margin:0}a{color:inherit;text-underline-offset:4px}
+main{max-width:1090px;margin:auto;padding:clamp(14px,3vw,32px)}
+header,.row,.tools,.total,.caption,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font-size:15px;font-weight:bold;border-bottom:2px solid;padding:4px 0 12px}
+header span:last-child,.serial{font:700 13px/1.2 ui-monospace,monospace;letter-spacing:.08em}
+header b{padding:3px 9px;border-radius:22px;background:#ffd861;margin-right:8px}
+.layout{display:grid;grid-template-columns:4fr 5fr;gap:6%;align-items:start;padding:32px 0}
+.intro{position:sticky;top:20px}
+h1{font-size:clamp(36px,4.3vw,54px);line-height:1.15;letter-spacing:-.06em;margin-bottom:20px}
+h1 em{font:900 1.53em/1 "Avenir Next",Arial,sans-serif;letter-spacing:-.07em;color:var(--scarlet);margin:0 .07em}
+.lead{font-size:18px;max-width:26em}
+.tools{margin-top:25px;padding:18px 0;border-top:1px solid var(--line)}
+.tools label{font-weight:700}
+button,input{font:inherit;color:inherit;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:0;padding:0}
+input{font-size:21px;width:6em;font-weight:bold;border:1px solid #879682;background:white;border-radius:8px;text-align:right;padding:7px 10px;cursor:text;margin-right:6px}
+input[aria-invalid=true]{border-color:var(--scarlet)}
+.total{padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#target{font-size:29px;font-weight:800;letter-spacing:-.04em}
+.calendar{background:var(--cream);border:1px solid var(--line);padding:20px 24px 12px;box-shadow:0 7px 0 #e4e2ce}
+.caption{border-bottom:2px solid;padding-bottom:12px}
+h2{font-size:22px;line-height:1.35;letter-spacing:-.04em}
+#clear{color:var(--scarlet);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;padding:8px 0 8px 10px}
+#clear:disabled{color:#697569;cursor:default;text-decoration:none}
+#tip{font-size:15px;padding:12px 0}
+.row{display:grid;grid-template-columns:.88fr repeat(5,minmax(0,1fr));gap:8px;border-top:1px solid #dedfce;padding:5px 0}
+.row b{font-size:16px;text-align:center}
+.row button{width:100%;font-family:"Avenir Next",Arial,sans-serif;font-size:19px;font-weight:600;height:44px;background:#e9eee2;border:1px solid transparent;border-radius:7px;position:relative}
+.row button[aria-pressed=true]{color:#892813;border:1px solid;background:#ffdec4}
+.row button[aria-pressed=true]:after{content:"";position:absolute;left:13%;width:74%;top:50%;transform:rotate(-32deg);border-top:2px solid}
+@media(hover:hover){.row button:hover{border-color:var(--ink)}}
+.actions{margin-top:19px}
+#print{background:var(--ink);color:#fff;padding:14px;width:100%;font-weight:700;border-radius:9px}
+#print:disabled{opacity:.5}
+.help{font-size:14px;margin-top:12px;color:#495c4f}
+footer{padding:18px 0;border-top:1px solid var(--line);font-size:15px}
+footer a{display:inline-block;font-weight:700;margin:12px 18px 0 0}
+#error{font-size:15px;color:var(--scarlet)}
+#error:not(:empty){margin-bottom:8px}
+#tip[data-warn]{color:var(--scarlet)}
+.printonly{display:none}
+:focus-visible{outline:3px solid #1665b4;outline-offset:2px}
+@media screen and (max-width:770px){
+main{max-width:540px}.layout{display:flex;flex-direction:column;gap:0;padding:20px 0}.intro{display:contents}.calendar,.tools,.total,.actions{width:100%}
+h1{font-size:clamp(31px,8.75vw,45px);margin-bottom:10px}h1 br{display:none}
+.lead{font-size:16px}.tools{padding:10px 0;margin-top:16px}.total{border-bottom:0;padding:0 0 12px}
+.actions,.help{order:2}.actions{margin-top:22px}.calendar{padding:10px clamp(8px,3vw,16px)}
+.row{gap:4px;padding:4px 0}.row b{font-size:14px}.row button{font-size:17px}
+h2{font-size:19px}.caption{padding-bottom:5px}
+#tip{font-size:14px;padding:9px 0}header span:last-child{font-size:11px}header{font-size:14px}
+}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+body{background:white;color:black}main{padding:0;max-width:none}.layout,.intro{display:block;position:static;padding:0}
+header b{padding:0;background:none}h1,.tools,.actions,.help,.lead,#tip,#clear,footer,#error{display:none}
+.total{margin-top:3mm;padding:0;border:none}
+.calendar{border:0;box-shadow:none;background:none;padding:2mm 0}
+.caption{padding:0 0 3mm}.row{padding:1.1mm 0;border-color:#999}
+.row button,.row button[aria-pressed=true]{height:13mm;background:white;color:black;border:1px solid #777}
+.row button[aria-pressed=true]:after{border-color:#000}
+.printonly{display:block;font-size:11pt;margin-top:3mm}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>2027</b>聚沙攒钱</span><span>FRIDAY &nbsp; / &nbsp; 01.01 — 12.31</span></header>
+<div class="layout">
+<section class="intro">
+<h1>2027 年有<br><em>53</em>个星期五</h1>
+<p class="lead">1 月 1 日和 12 月 31 日都是周五。任选 3 次休息，剩下 50 次各存 200 元，刚好攒够 1 万元。</p>
+<div class="tools"><label for="amount">每个周五存</label><span><input id="amount" type="text" inputmode="numeric" value="200" maxlength="6" autocomplete="off" aria-describedby="error" aria-label="每次金额，单位元">元</span></div>
+<p id="error" role="alert"></p>
+<div class="total" aria-live="polite"><span id="formula">200 元 × 50 次</span><strong id="target">共 10,000 元</strong></div>
+<div class="actions"><button id="print">打印日历</button></div>
+<p class="help">可以先打印，再用笔划掉 3 天。选好的日期和金额只留在当前页面，刷新会重置。</p>
+</section>
+<section class="calendar" aria-labelledby="heading">
+<div class="caption"><h2 id="heading">2027 周五存钱日历</h2><button id="clear" disabled>重选</button></div>
+<p id="tip" role="status">点日期划掉休息日，再点可撤销。还可选 3 天。</p>
+<noscript>请用浏览器打印这张空白表，手动划掉 3 个休息日。自定金额与日期选择需要启用 JavaScript。</noscript>
+<div class="row"><b>1月</b><button aria-label="1月1日休息" aria-pressed="false"><time datetime="2027-01-01">1</time></button><button aria-label="1月8日休息" aria-pressed="false"><time datetime="2027-01-08">8</time></button><button aria-label="1月15日休息" aria-pressed="false"><time datetime="2027-01-15">15</time></button><button aria-label="1月22日休息" aria-pressed="false"><time datetime="2027-01-22">22</time></button><button aria-label="1月29日休息" aria-pressed="false"><time datetime="2027-01-29">29</time></button></div>
+<div class="row"><b>2月</b><button aria-label="2月5日休息" aria-pressed="false"><time datetime="2027-02-05">5</time></button><button aria-label="2月12日休息" aria-pressed="false"><time datetime="2027-02-12">12</time></button><button aria-label="2月19日休息" aria-pressed="false"><time datetime="2027-02-19">19</time></button><button aria-label="2月26日休息" aria-pressed="false"><time datetime="2027-02-26">26</time></button></div>
+<div class="row"><b>3月</b><button aria-label="3月5日休息" aria-pressed="false"><time datetime="2027-03-05">5</time></button><button aria-label="3月12日休息" aria-pressed="false"><time datetime="2027-03-12">12</time></button><button aria-label="3月19日休息" aria-pressed="false"><time datetime="2027-03-19">19</time></button><button aria-label="3月26日休息" aria-pressed="false"><time datetime="2027-03-26">26</time></button></div>
+<div class="row"><b>4月</b><button aria-label="4月2日休息" aria-pressed="false"><time datetime="2027-04-02">2</time></button><button aria-label="4月9日休息" aria-pressed="false"><time datetime="2027-04-09">9</time></button><button aria-label="4月16日休息" aria-pressed="false"><time datetime="2027-04-16">16</time></button><button aria-label="4月23日休息" aria-pressed="false"><time datetime="2027-04-23">23</time></button><button aria-label="4月30日休息" aria-pressed="false"><time datetime="2027-04-30">30</time></button></div>
+<div class="row"><b>5月</b><button aria-label="5月7日休息" aria-pressed="false"><time datetime="2027-05-07">7</time></button><button aria-label="5月14日休息" aria-pressed="false"><time datetime="2027-05-14">14</time></button><button aria-label="5月21日休息" aria-pressed="false"><time datetime="2027-05-21">21</time></button><button aria-label="5月28日休息" aria-pressed="false"><time datetime="2027-05-28">28</time></button></div>
+<div class="row"><b>6月</b><button aria-label="6月4日休息" aria-pressed="false"><time datetime="2027-06-04">4</time></button><button aria-label="6月11日休息" aria-pressed="false"><time datetime="2027-06-11">11</time></button><button aria-label="6月18日休息" aria-pressed="false"><time datetime="2027-06-18">18</time></button><button aria-label="6月25日休息" aria-pressed="false"><time datetime="2027-06-25">25</time></button></div>
+<div class="row"><b>7月</b><button aria-label="7月2日休息" aria-pressed="false"><time datetime="2027-07-02">2</time></button><button aria-label="7月9日休息" aria-pressed="false"><time datetime="2027-07-09">9</time></button><button aria-label="7月16日休息" aria-pressed="false"><time datetime="2027-07-16">16</time></button><button aria-label="7月23日休息" aria-pressed="false"><time datetime="2027-07-23">23</time></button><button aria-label="7月30日休息" aria-pressed="false"><time datetime="2027-07-30">30</time></button></div>
+<div class="row"><b>8月</b><button aria-label="8月6日休息" aria-pressed="false"><time datetime="2027-08-06">6</time></button><button aria-label="8月13日休息" aria-pressed="false"><time datetime="2027-08-13">13</time></button><button aria-label="8月20日休息" aria-pressed="false"><time datetime="2027-08-20">20</time></button><button aria-label="8月27日休息" aria-pressed="false"><time datetime="2027-08-27">27</time></button></div>
+<div class="row"><b>9月</b><button aria-label="9月3日休息" aria-pressed="false"><time datetime="2027-09-03">3</time></button><button aria-label="9月10日休息" aria-pressed="false"><time datetime="2027-09-10">10</time></button><button aria-label="9月17日休息" aria-pressed="false"><time datetime="2027-09-17">17</time></button><button aria-label="9月24日休息" aria-pressed="false"><time datetime="2027-09-24">24</time></button></div>
+<div class="row"><b>10月</b><button aria-label="10月1日休息" aria-pressed="false"><time datetime="2027-10-01">1</time></button><button aria-label="10月8日休息" aria-pressed="false"><time datetime="2027-10-08">8</time></button><button aria-label="10月15日休息" aria-pressed="false"><time datetime="2027-10-15">15</time></button><button aria-label="10月22日休息" aria-pressed="false"><time datetime="2027-10-22">22</time></button><button aria-label="10月29日休息" aria-pressed="false"><time datetime="2027-10-29">29</time></button></div>
+<div class="row"><b>11月</b><button aria-label="11月5日休息" aria-pressed="false"><time datetime="2027-11-05">5</time></button><button aria-label="11月12日休息" aria-pressed="false"><time datetime="2027-11-12">12</time></button><button aria-label="11月19日休息" aria-pressed="false"><time datetime="2027-11-19">19</time></button><button aria-label="11月26日休息" aria-pressed="false"><time datetime="2027-11-26">26</time></button></div>
+<div class="row"><b>12月</b><button aria-label="12月3日休息" aria-pressed="false"><time datetime="2027-12-03">3</time></button><button aria-label="12月10日休息" aria-pressed="false"><time datetime="2027-12-10">10</time></button><button aria-label="12月17日休息" aria-pressed="false"><time datetime="2027-12-17">17</time></button><button aria-label="12月24日休息" aria-pressed="false"><time datetime="2027-12-24">24</time></button><button aria-label="12月31日休息" aria-pressed="false"><time datetime="2027-12-31">31</time></button></div>
+<p class="printonly" id="rest">请任选 3 个周五划掉，余下 50 个周五存完打勾。</p>
+</section>
+</div>
+<footer>想在手机里看离目标还差多少？在聚沙建一个目标，存完手动记一笔。日历不会自动扣款或导入 App，和「52 周挑战」是两种玩法。<br>
+<a href="saving-card.html">换成 50 格打卡表（含两张请假卡）</a><a href="seven-days.html">先试算 7 天能存多少钱</a><a href="https://apps.apple.com/cn/app/id6758853486">在 App Store 查看聚沙攒钱</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('.row button')];
+const selected=new Set();
+function update(warn=false){
+ const n=selected.size;
+ el('clear').disabled=n===0;
+ el('tip').toggleAttribute('data-warn',warn);
+ el('tip').textContent=warn?'最多休息 3 天。先点一个已划掉的日期撤销。':n===3?'已划掉 3 天。剩下 50 天，打印后存完打勾。':'点日期划掉休息日，再点可撤销。还可选 '+(3-n)+' 天。';
+ el('rest').textContent=n===3?'已划掉 3 个休息日，余下 50 个周五存完打勾。':'还需划掉 '+(3-n)+' 个休息日，余下 50 个周五存完打勾。';
+}
+buttons.forEach(b=>b.onclick=()=>{
+ if(selected.has(b))selected.delete(b);
+ else if(selected.size===3)return update(true);
+ else selected.add(b);
+ b.setAttribute('aria-pressed',String(selected.has(b)));
+ update();
+});
+el('clear').onclick=()=>{selected.forEach(b=>b.setAttribute('aria-pressed','false'));selected.clear();update()};
+function calculate(){
+ const s=el('amount').value.trim(),ok=/^[1-9][0-9]{0,5}$/.test(s);
+ el('amount').setAttribute('aria-invalid',String(!ok));
+ el('error').textContent=ok?'':'请输入 1 到 999999 之间的整数。';
+ el('formula').textContent=ok?Number(s).toLocaleString('zh-CN')+' 元 × 50 次':'每次 ______ 元 × 50 次';
+ el('target').textContent=ok?'共 '+(Number(s)*50).toLocaleString('zh-CN')+' 元':'共 ______ 元';
+ el('print').disabled=!ok;
+}
+el('amount').oninput=calculate;
+el('print').onclick=()=>window.print();
+calculate();
+</script>
+</body></html>
